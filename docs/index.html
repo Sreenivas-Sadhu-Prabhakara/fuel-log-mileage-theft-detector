@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Fuel log and mileage-theft detector for fleet owners · Open MSME</title>
+<meta name="description" content="Free offline Android and iOS app for fleet owners and owner-drivers in India and the Philippines: log every diesel fill with litres, amount, odometer and a photo of the pump or receipt, get km per litre per tank and cost per km, and see which tanks came in short.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Fuel log and mileage-theft detector for fleet owners">
+<meta property="og:description" content="Log each fill, get km/L per tank and cost per km, and a flag when a tank's mileage drops well below the vehicle's own normal. No account, no cloud.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">fuel log &amp; mileage check</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Logistics &amp; transport · India + Philippines</div>
+      <h1>Fuel log and mileage-theft detector for fleet owners</h1>
+      <p class="lede">Diesel is the biggest running cost of a truck, a pickup or a jeepney, and the one the owner sees least. Log every fill &mdash; litres, amount, odometer, a photo of the pump or the receipt &mdash; and the app works out km per litre for every tank and cost per km for every vehicle, and flags the tanks that came in short.</p>
+      <div class="who">
+        <span class="pill">Fleet owners and owner-drivers</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>It keeps the fuel book a careful owner would keep by hand, and does the sums that nobody has time for. Each fill is one line: date, <strong>odometer</strong>, <strong>litres</strong> on the pump, <strong>amount</strong> on the receipt, whether the tank was <strong>filled to the top</strong>, the driver, the pump, and a photo.</p>
+        <p>Mileage is measured the standard <strong>full-to-full</strong> way. Between two fills that both filled the tank until the nozzle clicked off, the distance is the odometer difference and the fuel burned is every litre put in after the first, up to and including the second &mdash; part fills in between are carried in. That gives a true <strong>km per litre for each tank</strong>, a <strong>cost per km</strong>, and the same figures for the vehicle as a whole.</p>
+        <p>Then it compares. Each tank is judged against a <strong>yardstick</strong>: the km/L you say the vehicle should do, or, if you leave that blank, the median of its own last few tanks that were not themselves flagged &mdash; so a run of siphoned tanks cannot drag the yardstick down to meet them. A tank that falls short by your threshold is flagged to watch; twice the threshold is an alert, with the litres and the money the distance did not need.</p>
+        <p>It also flags the single receipts that do not add up: an <strong>odometer that went backwards</strong> or did not move, a fill <strong>bigger than the tank</strong>, and a <strong>price per litre</strong> out of line with the vehicle's recent receipts. And it lines up the mileage <strong>by driver</strong>, for tanks where every fill names the same person.</p>
+
+        <h2>Worked example</h2>
+        <p>A truck with a 160-litre tank, diesel at &#8377;90 a litre. Every fill is to the top except one.</p>
+        <table class="breakdown">
+          <thead><tr><th>Fill</th><th class="num">Odometer</th><th class="num">Litres</th><th class="num">Amount</th><th>Tank</th><th class="num">km/L</th></tr></thead>
+          <tbody>
+            <tr><td>1 Nov</td><td class="num">10,000</td><td class="num">100</td><td class="num">&#8377;9,000</td><td>starting line</td><td class="num">&mdash;</td></tr>
+            <tr><td>4 Nov</td><td class="num">10,500</td><td class="num">100</td><td class="num">&#8377;9,000</td><td>500 km / 100 L</td><td class="num">5.0</td></tr>
+            <tr><td>7 Nov</td><td class="num">11,000</td><td class="num">100</td><td class="num">&#8377;9,000</td><td>500 km / 100 L</td><td class="num">5.0</td></tr>
+            <tr><td>10 Nov</td><td class="num">11,480</td><td class="num">100</td><td class="num">&#8377;9,000</td><td>480 km / 100 L</td><td class="num">4.8</td></tr>
+            <tr><td>13 Nov</td><td class="num">11,980</td><td class="num">100</td><td class="num">&#8377;9,000</td><td>500 km / 100 L</td><td class="num">5.0</td></tr>
+            <tr><td>16 Nov (part)</td><td class="num">12,200</td><td class="num">40</td><td class="num">&#8377;3,600</td><td>carried forward</td><td class="num">&mdash;</td></tr>
+            <tr><td>18 Nov</td><td class="num">12,400</td><td class="num">80</td><td class="num">&#8377;7,200</td><td>420 km / 120 L</td><td class="num neg">3.5</td></tr>
+            <tr><td>21 Nov</td><td class="num">12,900</td><td class="num">100</td><td class="num">&#8377;10,500</td><td>500 km / 100 L</td><td class="num">5.0</td></tr>
+          </tbody>
+        </table>
+        <p>By the 18 Nov fill the truck has four clean tanks; their median, <strong>5.0 km/L</strong>, is the yardstick. The tank closing on 18 Nov did 420 km on 120 litres: <strong>3.5 km/L, 30% down</strong> &mdash; twice the default 15% threshold, so an <strong>alert</strong>. At 5.0 km/L, 420 km needs 84 litres; the other <strong>36 litres, &#8377;3,240</strong>, are what the owner should ask about. The 21 Nov tank is back to 5.0 km/L, but its receipt works out to &#8377;105 a litre against the usual &#8377;90 &mdash; <strong>17% above</strong>, flagged to check against the pump. Over the six tanks the truck did 2,900 km on 620 litres: 4.7 km/L, &#8377;19.76 per km.</p>
+
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>Add each vehicle: a name, the number plate, and if you know them the tank size and the km/L it should do.</li>
+          <li>At every fill, tap <em>Log a fill</em>, type the odometer, the litres and the amount, say whether it was filled to the top, and take a photo of the pump display or the receipt. The price per litre shows as you type.</li>
+          <li>If the odometer is lower than last time, or the litres more than the tank holds, the form warns you &mdash; and still saves, because that receipt is exactly what the log is for.</li>
+          <li>From the second full fill on, each tank shows its km/L and cost per km. From the fourth, each tank is judged against the vehicle's own normal.</li>
+          <li>The first screen lists every vehicle with its alerts on top, and the total fuel bought and unaccounted for.</li>
+          <li>Settings has the thresholds, the currency (&#8377; or &#8369;), and a CSV of every fill and every tank to paste into a spreadsheet.</li>
+        </ol>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone, or start an emulator, and run:</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/fuel-log-mileage-theft-detector.git
+cd fuel-log-mileage-theft-detector
+
+flutter pub get
+flutter run                 # on a connected phone or emulator
+
+flutter test                # mileage, flags, storage and screen tests
+flutter analyze
+
+flutter build apk --release # Android
+flutter build ios --release # iOS, on a Mac with Xcode</code></pre>
+
+        <h2>What it stores</h2>
+        <p>One JSON file in the app's private folder, and the fill photos next to it, shrunk to 1600 pixels so a year of receipts fits on a cheap phone. No account, no server, no sync, no analytics. The Android app asks for no permissions at all and has no internet permission; the camera is opened through the phone's own camera app.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat"><h3>km/L per tank</h3><p>Full-to-full, with part fills carried into the next full one. The first fill only sets the starting line.</p></div>
+        <div class="feat"><h3>Cost per km</h3><p>Per tank and per vehicle, from the receipts you logged, in exact paise or centavos.</p></div>
+        <div class="feat"><h3>Its own yardstick</h3><p>Your expected km/L, or the median of the vehicle's recent clean tanks. Flagged tanks never pull it down.</p></div>
+        <div class="feat"><h3>Fuel unaccounted for</h3><p>For a short tank: the litres the distance did not need, and what they cost.</p></div>
+        <div class="feat"><h3>Receipt checks</h3><p>Odometer backwards or stuck, more litres than the tank holds, price per litre out of line.</p></div>
+        <div class="feat"><h3>By driver</h3><p>km/L for each driver over the tanks where every fill names only them.</p></div>
+        <div class="feat"><h3>Photo per fill</h3><p>The pump display or the receipt, kept with the fill on the phone.</p></div>
+        <div class="feat"><h3>CSV export</h3><p>Every fill and every tank with its flags, ready for a spreadsheet &mdash; and your backup.</p></div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> A flag is a <strong>question, not proof</strong>. Mileage drops for honest reasons &mdash; a heavier load, hills, traffic, idling with the AC on, a tyre low on air, a clogged filter, a pump that clicks off early. The thresholds (15% drop, 8% price difference, 5-tank yardstick, 50 km shortest tank) are starting points to tune, not industry standards.</p>
+        <p>It reads <strong>no fuel sensor, GPS or telematics</strong>; it only knows what is typed in. If the odometer itself is tampered with consistently, or a driver types false figures and the photo is not checked, the arithmetic cannot see it. It does not read the photo either: checking it against the figures is the owner's job.</p>
+        <p>There is <strong>no cloud sync and no backup</strong>: the log lives on one phone, so drivers cannot log from their own phones into the owner's book. The CSV export is the only copy, and you have to take it.</p>
+        <p>It is not an accounting package, does not compute GST, input tax credit or any tax, and does not know fuel prices &mdash; the price per litre comes from your own receipts.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

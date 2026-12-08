@@ -1,0 +1,24 @@
+name: fuel_log
+description: "Fuel log and mileage-theft detector for fleet owners and owner-drivers. Offline, on-device, no account."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Each of these does something the app cannot do itself; see the README.
+  image_picker: ^1.2.4  # photo of the pump display / receipt from the camera
+  path_provider: ^2.1.6 # app's private folder for the log file and photos
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
